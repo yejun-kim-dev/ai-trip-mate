@@ -1,73 +1,19 @@
-# React + TypeScript + Vite
+파편화된 오프라인 팝업스토어 정보를 통합한 맞춤형 추천 웹 서비스
+프로젝트 기간: 2025.09 - 2025.11
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+나의 역할: Data Engineering & Product Planning (웹 크롤링 파이프라인 구축, 데이터 정제 및 추천 로직 설계)
 
-Currently, two official plugins are available:
+기술 스택: Python (Web Crawling), Supabase, React, TypeScript, Vite
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Problem & Hypothesis (문제 정의 및 가설)
+Problem: 팝업스토어와 오프라인 행사 정보는 인스타그램, 블로그 등 여러 플랫폼에 파편화되어 있어 유저가 자신의 일정과 취향에 딱 맞는 행사를 찾기 매우 어렵습니다.
+Hypothesis: 웹 크롤링을 통해 흩어진 오프라인 데이터를 중앙화하고 필터링 기준을 확립한다면, '유저의 질문 한 번으로 특정 날짜와 개인 취향에 정확히 매칭되는 팝업스토어를 추천해 탐색 비용을 획기적으로 줄일 수 있을 것'이라 가설을 세웠습니다.
+2. Technical Decision (기술적 의사결정)
+Web Crawling 파이프라인 설계: 비정형화된 오프라인 행사 데이터를 수집하기 위해 크롤링 봇을 구축했습니다. 수집된 Raw 데이터를 서비스 기획(날짜, 카테고리 등)에 맞게 정제하여 DB에 적재하는 자동화 로직을 구현했습니다.
+Supabase 도입 (BaaS): 크롤링한 방대한 데이터를 안정적으로 저장하고 프론트엔드와 빠르게 연동하기 위해 Supabase를 채택, 서비스 런칭 속도를 극대화했습니다.
+3. Key Features & Business Logic (핵심 기능)
+데이터 수집 및 정제 자동화: 팝업스토어의 위치, 운영 기간, 테마 등의 메타데이터를 크롤링하여 서비스용 필터에 맞게 정형 데이터로 가공 및 저장합니다.
+조건부 맞춤형 큐레이션: 유저가 원하는 '특정 날짜'와 '취향(카테고리)'을 입력(질문)하면, DB에 저장된 정제 데이터와 교차 검증하여 조건에 정확히 부합하는 팝업스토어를 즉시 추천합니다.
+4. Retrospective & Impact (회고 및 성과)
+크롤링부터 데이터 정제, 추천 결과 도출까지의 전체 백엔드 데이터 흐름을 직접 설계하며, 서비스 기획(어떤 필터가 필요한가?)과 기술 구현(어떻게 정제할 것인가?) 사이의 간극을 조율하는 역량을 길렀습니다.
+이 과정을 통해 기술적 제약 안에서 비즈니스 로직을 구현하고 프로덕트의 핵심 가치를 유저에게 전달하는 Technical PO로서의 기반을 다졌습니다.
