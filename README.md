@@ -24,7 +24,7 @@
 - **Test**: Postman
 
 ### Architecture
-![Architecture](docs/AI%20TripMate%20Architecture.png)
+![Architecture](docs/ai-TripMate-Architecture.png)
 
 ### Key Features
 **1. RAG 기반 실시간 행사 추천**
