@@ -42,9 +42,9 @@
 - 카테고리 규칙을 적용해 `visit_order`로 방문 순서 저장
 
 ### Screens
-![내 여행과 일정](docs/screens/screen-01-overview.png)
-![새 여행 만들기](docs/screens/screen-02-trip-creation.png)
-![AI 대화형 추천](docs/screens/screen-03-ai-assistant.png)
+![내 여행과 일정](docs/screen-01-overview.png)
+![새 여행 만들기](docs/screen-02-trip-creation.png)
+![AI 대화형 추천](docs/screen-03-ai-assistant.png)
 
 ### Data
 - 전시·공연·축제·팝업 데이터 약 **59만 건** 저장
