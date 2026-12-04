@@ -23,7 +23,7 @@
 
 ### Architecture
 
-![Architecture](docs/architecture.png)
+![Architecture](docs/AI%20TripMate%20Architecture.png)
 
 ### Problem & Hypothesis
 - **Problem**: 팝업스토어·오프라인 행사 정보가 여러 플랫폼에 흩어져 있어, 내 일정과 취향에 맞는 행사를 찾기 어려움
