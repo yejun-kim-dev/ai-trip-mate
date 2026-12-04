@@ -23,22 +23,7 @@
 
 ### Architecture
 
-```mermaid
-flowchart LR
-    subgraph Data["데이터 수집"]
-        A[Python 크롤러]
-        B[Naver 블로그 API]
-        C[공공데이터 Open API]
-    end
-    A & B & C --> D[정제·정형화]
-    D --> E[(Supabase)]
-
-    U[사용자] --> F[React 웹<br/>TypeScript · Vite]
-    F --> G[LangChain]
-    G <--> E
-    G <--> H[Gemini API]
-    G -->|JSON 추천 결과| F
-```
+![Architecture](docs/architecture.png)
 
 ### Problem & Hypothesis
 - **Problem**: 팝업스토어·오프라인 행사 정보가 여러 플랫폼에 흩어져 있어, 내 일정과 취향에 맞는 행사를 찾기 어려움
