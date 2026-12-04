@@ -1,50 +1,71 @@
-# 🗺️ AI TripMate
+# AI TripMate
 > 대화로 팝업·전시를 추천받고 내 여행 일정에 담는 AI 여행 챗봇
 
-## 📌 Overview
+### Overview
 - 인스타그램·블로그·공공데이터에 흩어진 팝업스토어·전시 정보를 모아, 여행 지역·날짜·동행 유형에 맞게 추천
 - 추천받은 행사를 바로 '내 여행' 일정에 추가
 - 기간: 2025.09 – 2025.11
 
-## 👥 Team (2인)
+### Team
 | 이름 | 역할 |
 |---|---|
 | 김예준 | PM · 서비스 기획 · UI/UX 디자인 · 프론트엔드 · LangChain/Supabase 연결 |
 | 김나림 | Data Engineering · 웹 크롤링 파이프라인 · 데이터 정제 및 추천 로직 · 데모 사이트 · Gemini API 연결 |
+
 > 3인으로 시작해 중간에 1명 이탈 → 역할 재분배 후 완성
 
-## 🛠 Tech Stack
+### Tech Stack
 - **LLM**: Gemini API, LangChain
 - **DB**: Supabase
 - **Data**: Python (Web Crawling), Naver 블로그 검색 API, 공공데이터포털·문화공공데이터광장 Open API
 - **Frontend**: React, TypeScript, Vite
 - **Design / Prototype**: Figma, Gradio
 
-## 🎯 Problem & Hypothesis
+### Architecture
+
+```mermaid
+flowchart LR
+    subgraph Data["데이터 수집"]
+        A[Python 크롤러]
+        B[Naver 블로그 API]
+        C[공공데이터 Open API]
+    end
+    A & B & C --> D[정제·정형화]
+    D --> E[(Supabase)]
+
+    U[사용자] --> F[React 웹<br/>TypeScript · Vite]
+    F --> G[LangChain]
+    G <--> E
+    G <--> H[Gemini API]
+    G -->|JSON 추천 결과| F
+```
+
+### Problem & Hypothesis
 - **Problem**: 팝업스토어·오프라인 행사 정보가 여러 플랫폼에 흩어져 있어, 내 일정과 취향에 맞는 행사를 찾기 어려움
 - **Hypothesis**: 흩어진 데이터를 한곳에 모으고 날짜·지역·취향 필터를 세우면, 질문 한 번으로 맞는 행사를 추천해 탐색 시간을 줄일 수 있음
 
-## ✨ Features
-1. 내 여행 만들기: 지역(시·구·동), 날짜, 동행 유형(혼자/연인/친구/반려견/가족) 설정
-2. 챗봇 대화: "11월 성수 음식 팝업 추천해줘" → DB의 정제 데이터와 조건을 비교해 맞는 행사 추천
-3. 일정 담기: 추천 행사 선택 → 방문 날짜 지정 → 내 여행에 추가
+### Features
+1. **내 여행 만들기**: 지역(시·구·동), 날짜, 동행 유형(혼자/연인/친구/반려견/가족) 설정
+2. **대화형 추천**: "11월 성수 음식 팝업 추천해줘" → DB의 정제 데이터와 조건을 비교해 맞는 행사 추천
+3. **일정 담기**: 추천 행사 선택 → 방문 날짜 지정 → 내 여행에 추가
 
-## 🔧 Technical Decision
+### Technical Decision
 - **LangChain 도입**: 교수님 피드백(LLM 연결 프레임워크 선정)을 반영해 Gemini, DB, 프롬프트를 하나의 흐름으로 구조화
 - **Supabase 도입 (BaaS)**: 무료 사용 범위가 넉넉하고 프론트엔드와 바로 연동되어 빠른 개발에 적합
 - **크롤링 → 정제 → 적재 자동화**: 비정형 행사 데이터를 날짜·카테고리 등 서비스 필터에 맞게 정형화해 DB에 저장
 - **출력 형식 고정**: 프롬프트로 LLM 응답을 JSON으로 고정해 화면 표시 안정화
 
-## 🧩 Troubleshooting
+### Troubleshooting
 - **인원 이탈**: 3인 → 2인으로 줄어 역할을 재분배하고 우선순위를 다시 정해 기간 안에 완성
 - **디자인과 데모 방향 맞추기**: 메인 화면은 Figma 기획안을 유지하고, 상세 화면은 같은 디자인 톤으로 통일
 
-## 📝 Retrospective
-### 김예준 (PM · 기획 · 디자인 · LLM 연결)
+### Retrospective
+
+#### 김예준 (PM · 기획 · 디자인 · LLM 연결)
 - 기획·디자인부터 LLM 연결까지 맡으며, 화면에서 원하는 결과를 내려면 데이터와 프롬프트를 어떤 형태로 주고받아야 하는지 직접 맞춰 보는 경험을 함
 - 인원이 줄어든 상황에서 역할을 다시 나누고, 무엇을 먼저 완성할지 정하는 PM 역할의 중요성을 느낌
 - 다음에는 기획 단계에서 개발 방식(데모 도구, 프레임워크)을 팀과 먼저 합의해 디자인과 구현의 차이를 줄이고 싶음
 
-### 김나림 (Data Engineering · 추천 로직)
+#### 김나림 (Data Engineering · 추천 로직)
 - 크롤링부터 데이터 정제, 추천 결과 도출까지의 데이터 흐름을 직접 설계하며, 서비스 기획(어떤 필터가 필요한가?)과 기술 구현(어떻게 정제할 것인가?) 사이의 간극을 조율하는 역량을 기름
 - 기술적 제약 안에서 비즈니스 로직을 구현하고 프로덕트의 핵심 가치를 유저에게 전달하는 Technical PO로서의 기반을 다짐
