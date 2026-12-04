@@ -24,7 +24,7 @@
 - **Test**: Postman
 
 ### Architecture
-![Architecture](docs/architecture.png)
+![Architecture](docs/AI%20TripMate%20Architecture.png)
 
 ### Key Features
 **1. RAG 기반 실시간 행사 추천**
@@ -43,8 +43,8 @@
 
 ### Screens
 ![내 여행과 일정](docs//screen-01-overview.png)
-![새 여행 만들기](docs/screen-02-trip-creation.png)
-![AI 대화형 추천](docs/screen-03-ai-assistant.png)
+![새 여행 만들기](docs/screen-02-overview.png)
+![AI 대화형 추천](docs/screen-03--overview.png)
 
 ### Data
 - 전시·공연·축제·팝업 데이터 약 **59만 건** 저장
